@@ -223,6 +223,17 @@ hooks = [
     require_serial = true
   },
   {
+    id = "no-tuple-returns",
+    name = "no-tuple-returns",
+    entry = "uv run --group=dev no-tuple-returns",
+    language = "python",
+    files = { glob = "src/**" },
+    types_or = ["python", "pyi"],
+    additional_dependencies = ["uv==0.11.7"],
+    stages = ["pre-commit"],
+    require_serial = true
+  },
+  {
     id = "pyproject-fmt-fix",
     name = "pyproject-fmt",
     entry = "uv run --group=dev pyproject-fmt",
@@ -296,18 +307,5 @@ hooks = [
     pass_filenames = false,
     types_or = ["yaml"],
     additional_dependencies = ["uv==0.11.7"]
-  }
-]
-
-[[repos]]
-repo = "https://github.com/adamtheturtle/no-tuple-returns"
-rev = "2026.12.6"
-hooks = [
-  {
-    id = "no-tuple-returns",
-    files = { glob = "src/**" },
-    types = ["file"],
-    types_or = ["python", "pyi"],
-    stages = ["pre-commit"]
   }
 ]
