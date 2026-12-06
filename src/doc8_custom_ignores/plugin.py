@@ -72,7 +72,8 @@ class CustomIgnores(ContentCheck):
         )
 
     @override
-    def report_iter(
+    # doc8's reporting hook uses tuple diagnostics.
+    def report_iter(  # noqa: NTR001
         self,
         parsed_file: ParsedFile,
     ) -> Iterator[tuple[int, str, str]]:
