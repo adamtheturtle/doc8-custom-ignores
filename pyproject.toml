@@ -243,6 +243,7 @@ ignore_names = [
     "autodoc_member_order",
     "copybutton_exclude",
     "CustomIgnores",
+    "coverage_modules",
     "extensions",
     "html_show_copyright",
     "html_show_sourcelink",

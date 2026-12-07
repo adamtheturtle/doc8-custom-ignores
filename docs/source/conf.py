@@ -60,3 +60,5 @@ autodoc_member_order = "bysource"
 rst_prolog = """
 .. |project| replace:: doc8-custom-ignores
 """
+
+coverage_modules = ["doc8_custom_ignores"]
