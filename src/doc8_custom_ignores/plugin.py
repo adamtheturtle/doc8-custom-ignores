@@ -7,7 +7,7 @@ from collections.abc import Iterator, Mapping, Sequence
 from typing import TYPE_CHECKING, Final
 
 from doc8.checks import CheckValidity, ContentCheck
-from typing_extensions import override
+from typing_extensions import Never, override
 
 if TYPE_CHECKING:
     from doc8.parser import ParsedFile
@@ -72,13 +72,12 @@ class CustomIgnores(ContentCheck):
         )
 
     @override
-    # doc8's reporting hook uses tuple diagnostics.
-    def report_iter(  # noqa: NTR001
+    def report_iter(
         self,
         parsed_file: ParsedFile,
-    ) -> Iterator[tuple[int, str, str]]:
+    ) -> Iterator[Never]:
         """Yield no reports; this extension configures the built-in check."""
         del parsed_file
         if self._configuration_error is not None:
             raise self._configuration_error
-        yield from ()
+        return iter(())
