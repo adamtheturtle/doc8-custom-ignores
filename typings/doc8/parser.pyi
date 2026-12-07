@@ -1,5 +1,1 @@
-
-
-
-class ParsedFile:
-    ...
+class ParsedFile: ...
