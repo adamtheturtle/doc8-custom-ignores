@@ -63,7 +63,7 @@ dev = [
     "myst-parser==4.0.1; python_version<'3.11'",
     "myst-parser==5.1.0; python_version>='3.11'",
     "no-defaults==2026.9.1",
-    "no-tuple-returns==2026.12.6; python_version>='3.11'",
+    "no-tuple-returns==2026.12.7; python_version>='3.11'",
     "prek==0.5.12",
     "pydocstringformatter==1.0.0; python_version>='3.11'",
     "pylint[spelling]==4.1.5",
@@ -133,7 +133,7 @@ lint.per-file-ignores."tests/*" = [
 lint.unfixable = [
     "ERA001",
 ]
-lint.external = [ "NOD", "NTR" ]
+lint.external = [ "NOD" ]
 lint.flake8-tidy-imports.banned-api."operator.attrgetter".msg = "operator.attrgetter is banned: use a lambda instead."
 lint.flake8-tidy-imports.banned-api."typing.cast".msg = """\
     typing.cast is banned: use explicit type narrowing or a typed variable instead.\
