@@ -604,7 +604,7 @@ dev = [
     { name = "sphinx-pyproject", marker = "python_full_version < '3.16'", specifier = "==0.3.0" },
     { name = "sphinx-substitution-extensions", marker = "python_full_version >= '3.11' and python_full_version < '3.16'", specifier = "==2026.10.9" },
     { name = "sphinxcontrib-spelling", marker = "python_full_version < '3.16'", specifier = "==8.0.2" },
-    { name = "strict-kwargs", marker = "python_full_version >= '3.11' and python_full_version < '3.16'", specifier = "==2026.10.9" },
+    { name = "strict-kwargs", marker = "python_full_version >= '3.11' and python_full_version < '3.16'", specifier = "==2026.12.6" },
     { name = "towncrier", marker = "python_full_version < '3.16'", specifier = "==26.9.0" },
     { name = "ty", marker = "python_full_version < '3.16'", specifier = "==0.0.115" },
     { name = "vale", marker = "python_full_version < '3.16'", specifier = "==3.29.0.0" },
@@ -2584,17 +2584,14 @@ wheels = [
 
 [[package]]
 name = "strict-kwargs"
-version = "2026.10.9"
+version = "2026.12.6"
 source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "ty" },
-]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/27/eb/c8397fb286768ce6ee88f398b649884e58aa4ff51627e9ccb59e0b75fafb/strict_kwargs-2026.10.9-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:995a04a4edb22f3738bbf30e89501c72758fbfe0b935910c7d3e67674a63e53f", size = 3350585, upload-time = "2026-10-09T17:48:27.088Z" },
-    { url = "https://files.pythonhosted.org/packages/41/2e/295ac57a5597909a54837c82198289c5bfeb8b7b8b9dda253101899bf01f/strict_kwargs-2026.10.9-py3-none-macosx_11_0_arm64.whl", hash = "sha256:05f5b3da30d53c839468b29ca5280e8434f009798f9cd81d980a4a0e06b9ca0f", size = 3279637, upload-time = "2026-10-09T17:48:28.857Z" },
-    { url = "https://files.pythonhosted.org/packages/3a/b8/5e5b9f84f6bde9756d2b276685d1811a67e943ceea46307013b095f74aea/strict_kwargs-2026.10.9-py3-none-manylinux_2_39_aarch64.whl", hash = "sha256:2aa33be97e7a183ae14b803463968611aa0247d8353771b7616a7f62025aba87", size = 3406340, upload-time = "2026-10-09T17:48:30.405Z" },
-    { url = "https://files.pythonhosted.org/packages/36/3e/3a9f3a53d3aadd9f5c59723b342e42a178f6c4256a8ca44b2daf5a21ebf3/strict_kwargs-2026.10.9-py3-none-manylinux_2_39_x86_64.whl", hash = "sha256:10aa17bdebfa99fe31d90aa0ca0bfa6497877bb0701165a85e139aeeb872d47e", size = 3486032, upload-time = "2026-10-09T17:48:32.458Z" },
-    { url = "https://files.pythonhosted.org/packages/88/cc/2c7cfe7033665ac4d1eb5b4f0d41465534be0364d4627f8cbfb994bc0da9/strict_kwargs-2026.10.9-py3-none-win_amd64.whl", hash = "sha256:a7733c834ce928e129ea967bac4b3d55df2ea123c7b43a95cfbca95fb13411c3", size = 3175137, upload-time = "2026-10-09T17:48:33.985Z" },
+    { url = "https://files.pythonhosted.org/packages/9f/86/48595f18e39744b17145bd151cfa9a4b7d5bd38fbee4c5e55ada6fbd7705/strict_kwargs-2026.12.6-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:59acd50ce5f90f913f6cf73e3322594da1d9f59940b5ffbdc8f3e3e087f61acc", size = 15586334, upload-time = "2026-12-07T00:07:05.218Z" },
+    { url = "https://files.pythonhosted.org/packages/84/3b/f38dc1186f77bad59c634b2eb2027b258deca9e76d3289b9578ae3ae89cd/strict_kwargs-2026.12.6-py3-none-macosx_11_0_arm64.whl", hash = "sha256:3995c3f83e577444b46248dc960ca257e42af96606974794ec43173444155d62", size = 15134248, upload-time = "2026-12-07T00:07:08.593Z" },
+    { url = "https://files.pythonhosted.org/packages/8b/3a/ce0cf62009dedf0fb2c6848e01f50918e46e98917aef6cafe268d1b50855/strict_kwargs-2026.12.6-py3-none-manylinux_2_39_aarch64.whl", hash = "sha256:a7e751d17dda5fbad9710931b52cd04e8519ccee98cab37e747a6bbee26523f0", size = 16218515, upload-time = "2026-12-07T00:07:11.252Z" },
+    { url = "https://files.pythonhosted.org/packages/e5/6f/f25900646a649ce7dc409d268b908da4e3fde8b58fba6c70cb0e2493e624/strict_kwargs-2026.12.6-py3-none-manylinux_2_39_x86_64.whl", hash = "sha256:409e686751773fa5aefde7b08296cac1a7afefcf767c9385681c08073d550c5d", size = 16006824, upload-time = "2026-12-07T00:07:13.505Z" },
+    { url = "https://files.pythonhosted.org/packages/ed/54/ed2d573ae7e5b0b4bd9032c9e6475f883b57c02d3a7e2ba0a6aed8089a38/strict_kwargs-2026.12.6-py3-none-win_amd64.whl", hash = "sha256:21e419c4ea218735829c3f56f29addc6c31b7da479eb64767d71483f0a1cf096", size = 14369782, upload-time = "2026-12-07T00:07:16.294Z" },
 ]
 
 [[package]]

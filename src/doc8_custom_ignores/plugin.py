@@ -16,7 +16,7 @@ _MESSAGES_KEY: Final = "ignore_messages"
 _REGEX_KEY: Final = "ignore_regex"
 
 
-def _string_list(config: Mapping[str, object], key: str) -> Sequence[str]:
+def _string_list(*, config: Mapping[str, object], key: str) -> Sequence[str]:
     """Return a validated list of strings from doc8 configuration."""
     value = config.get(key, ())
     if isinstance(value, (str, bytes)) or not isinstance(value, Sequence):
