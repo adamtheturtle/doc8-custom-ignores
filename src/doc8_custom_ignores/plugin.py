@@ -38,7 +38,7 @@ class CustomIgnores(ContentCheck):
 
     REPORTS: Final = frozenset({"D000"})
 
-    def __init__(self, config: Mapping[str, object]) -> None:
+    def __init__(self, config: Mapping[str, object], /) -> None:
         """Compile and register configured patterns."""
         super().__init__(cfg=config)
         self._configuration_error: Exception | None = None
