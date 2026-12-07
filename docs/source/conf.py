@@ -19,6 +19,7 @@ author = _pyproject_config.author
 release: str = importlib.metadata.version(distribution_name=project)
 
 extensions = [
+    "sphinx.ext.coverage",
     "myst_parser",
     "sphinx_copybutton",
     "sphinxcontrib.spelling",
@@ -59,3 +60,5 @@ autodoc_member_order = "bysource"
 rst_prolog = """
 .. |project| replace:: doc8-custom-ignores
 """
+
+coverage_modules = ["doc8_custom_ignores"]
