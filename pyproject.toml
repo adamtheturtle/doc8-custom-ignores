@@ -342,7 +342,9 @@ per_file_enforcement."tests/**" = "all"
 
 [tool.strict_kwargs]
 select = [ "ALL" ]
-definition_paths = [ "src", "tests" ]
+# Local stubs mirror third-party signatures.
+extend_exclude = [ "/typings/" ]
+force_exclude = true
 
 [tool.fixit]
 disable = [ "fixit.rules" ]
