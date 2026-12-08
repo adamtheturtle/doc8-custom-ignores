@@ -39,7 +39,7 @@ def restore_doc8_ignores() -> Generator[None]:
     CheckValidity.SPHINX_IGNORES_REGEX[:] = original
 
 
-def write_project(tmp_path: Path, configuration: str) -> Path:
+def write_project(*, tmp_path: Path, configuration: str) -> Path:
     """Write a minimal project which produces the target diagnostic."""
     _ = (tmp_path / "pyproject.toml").write_text(
         data=configuration,
@@ -54,7 +54,7 @@ def write_project(tmp_path: Path, configuration: str) -> Path:
     return document
 
 
-def validity_messages(document: Path) -> list[str]:
+def validity_messages(*, document: Path) -> list[str]:
     """Return D000 messages emitted for a document."""
     result = run_doc8(paths=[document.resolve().as_posix()])
     return [
@@ -63,6 +63,7 @@ def validity_messages(document: Path) -> list[str]:
 
 
 def test_diagnostic_is_reported_without_configuration(
+    *,
     tmp_path: Path,
     monkeypatch: karva.MockEnv,
 ) -> None:
@@ -86,6 +87,7 @@ def test_diagnostic_is_reported_without_configuration(
     ],
 )
 def test_configured_diagnostic_is_ignored(
+    *,
     tmp_path: Path,
     monkeypatch: karva.MockEnv,
     configuration: str,
@@ -98,6 +100,7 @@ def test_configured_diagnostic_is_ignored(
 
 
 def test_custom_ignores_respect_no_sphinx(
+    *,
     tmp_path: Path,
     monkeypatch: karva.MockEnv,
 ) -> None:
@@ -126,6 +129,7 @@ def test_custom_ignores_respect_no_sphinx(
     ],
 )
 def test_invalid_configuration_is_rejected(
+    *,
     tmp_path: Path,
     monkeypatch: karva.MockEnv,
     configuration: str,
@@ -140,6 +144,7 @@ def test_invalid_configuration_is_rejected(
 
 
 def test_invalid_regular_expression_is_rejected(
+    *,
     tmp_path: Path,
     monkeypatch: karva.MockEnv,
 ) -> None:
