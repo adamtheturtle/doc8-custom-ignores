@@ -50,6 +50,16 @@ hooks = [
 repo = "local"
 hooks = [
   {
+    id = "patch-linter",
+    name = "Check tests for patching",
+    entry = "uv run --locked --python 3.11 --group=dev patch-linter",
+    language = "python",
+    additional_dependencies = ["uv==0.11.7"],
+    types = ["python"],
+    files = { glob = ["tests/**/*.py", "conftest.py"] },
+    stages = ["pre-commit"],
+  },
+  {
     id = "actionlint",
     name = "actionlint",
     entry = "uv run --group=dev actionlint",

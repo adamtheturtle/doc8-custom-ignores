@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Protocol
 
 import karva
 from doc8.checks import CheckValidity
-from doc8.main import doc8
+from doc8.main import doc8, get_defaults
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Generator
@@ -56,7 +56,9 @@ def write_project(*, tmp_path: Path, configuration: str) -> Path:
 
 def validity_messages(*, document: Path) -> list[str]:
     """Return D000 messages emitted for a document."""
-    result = run_doc8(paths=[document.resolve().as_posix()])
+    arguments = get_defaults()
+    arguments["config"] = [(document.parent / "pyproject.toml").as_posix()]
+    result = run_doc8(args=arguments, paths=[document.as_posix()], quiet=True)
     return [
         message for _, _, _, code, message in result.errors if code == "D000"
     ]
@@ -65,11 +67,9 @@ def validity_messages(*, document: Path) -> list[str]:
 def test_diagnostic_is_reported_without_configuration(
     *,
     tmp_path: Path,
-    monkeypatch: karva.MockEnv,
 ) -> None:
     """Do not alter doc8 when no custom ignores are configured."""
     document = write_project(tmp_path=tmp_path, configuration="[tool.doc8]\n")
-    monkeypatch.chdir(path=tmp_path)
 
     assert validity_messages(document=document) == [DIAGNOSTIC]
 
@@ -89,12 +89,10 @@ def test_diagnostic_is_reported_without_configuration(
 def test_configured_diagnostic_is_ignored(
     *,
     tmp_path: Path,
-    monkeypatch: karva.MockEnv,
     configuration: str,
 ) -> None:
     """Ignore diagnostics configured as exact text or a regular expression."""
     document = write_project(tmp_path=tmp_path, configuration=configuration)
-    monkeypatch.chdir(path=tmp_path)
 
     assert validity_messages(document=document) == []
 
@@ -102,7 +100,6 @@ def test_configured_diagnostic_is_ignored(
 def test_custom_ignores_respect_no_sphinx(
     *,
     tmp_path: Path,
-    monkeypatch: karva.MockEnv,
 ) -> None:
     """Do not suppress configured messages when Sphinx mode is disabled."""
     configuration = (
@@ -110,7 +107,6 @@ def test_custom_ignores_respect_no_sphinx(
         f"ignore-messages = ['''{DIAGNOSTIC}''']\n"
     )
     document = write_project(tmp_path=tmp_path, configuration=configuration)
-    monkeypatch.chdir(path=tmp_path)
 
     assert validity_messages(document=document) == [DIAGNOSTIC]
 
@@ -131,13 +127,11 @@ def test_custom_ignores_respect_no_sphinx(
 def test_invalid_configuration_is_rejected(
     *,
     tmp_path: Path,
-    monkeypatch: karva.MockEnv,
     configuration: str,
     match: str,
 ) -> None:
     """Give a useful error for malformed configuration."""
     document = write_project(tmp_path=tmp_path, configuration=configuration)
-    monkeypatch.chdir(path=tmp_path)
 
     with karva.raises(expected_exception=TypeError, match=match):
         _ = validity_messages(document=document)
@@ -146,14 +140,12 @@ def test_invalid_configuration_is_rejected(
 def test_invalid_regular_expression_is_rejected(
     *,
     tmp_path: Path,
-    monkeypatch: karva.MockEnv,
 ) -> None:
     """Expose Python's useful error for an invalid regular expression."""
     document = write_project(
         tmp_path=tmp_path,
         configuration="[tool.doc8]\nignore-regex = ['[']\n",
     )
-    monkeypatch.chdir(path=tmp_path)
 
     with karva.raises(expected_exception=re.error):
         _ = validity_messages(document=document)
