@@ -199,6 +199,15 @@ hooks = [
     additional_dependencies = ["uv==0.11.7"]
   },
   {
+    id = "format-dedent",
+    name = "Format multiline strings with dedent",
+    entry = "uv run --locked --isolated --python 3.14 --only-group format-dedent format-dedent --add-dedent --write --keyword-argument --line-length 79",
+    language = "python",
+    additional_dependencies = ["uv==0.13.10"],
+    types = ["python"],
+    files = { glob = "**/*.py" },
+  },
+  {
     id = "ruff-check-fix",
     name = "ruff check",
     entry = "uv run --group=dev ruff check --fix",
@@ -318,4 +327,19 @@ hooks = [
     types_or = ["yaml"],
     additional_dependencies = ["uv==0.11.7"]
   }
+]
+
+[[repos]]
+repo = "local"
+hooks = [
+  {
+    id = "fixit",
+    name = "Check Python code with Fixit",
+    entry = "uv run --project .github/fixit --locked --isolated fixit lint src",
+    language = "python",
+    pass_filenames = false,
+    additional_dependencies = ["uv==0.13.10"],
+    stages = ["pre-commit"],
+    files = { glob = ["src/**", "pyproject.toml", "prek.toml", ".github/fixit/**"] },
+  },
 ]

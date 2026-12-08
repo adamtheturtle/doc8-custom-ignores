@@ -63,14 +63,14 @@ dev = [
     "myst-parser==4.0.1; python_version<'3.11'",
     "myst-parser==5.1.0; python_version>='3.11'",
     "no-defaults==2026.9.1",
-    "no-tuple-returns==2026.12.6; python_version>='3.11'",
+    "no-tuple-returns==2026.12.7; python_version>='3.11'",
     "patch-linter==1.0.0; python_version>='3.11'",
-    "prek==0.5.12",
+    "prek==0.6.0",
     "pydocstringformatter==1.0.0; python_version>='3.11'",
     "pylint[spelling]==4.1.5",
     "pylint-per-file-ignores==3.2.1",
     "pyproject-fmt==2.30.2",
-    "pyrefly==1.5.1",
+    "pyrefly==1.5.2",
     "pyright==1.1.414",
     "pyroma==5.0.1",
     "pyyaml==6.0.4",
@@ -84,14 +84,15 @@ dev = [
     "sphinx-pyproject==0.3.0",
     "sphinx-substitution-extensions==2026.10.9; python_version>='3.11'",
     "sphinxcontrib-spelling==8.0.2",
-    "strict-kwargs==2026.10.9; python_version>='3.11'",
+    "strict-kwargs==2026.12.7.post4; python_version>='3.11'",
     "towncrier==26.9.0",
-    "ty==0.0.115",
+    "ty==1.2.0",
     "vale==3.29.0.0",
     "vulture==2.16",
     "yamlfix==1.19.1",
     "zizmor==1.30.1",
 ]
+format-dedent = [ "format-dedent==0.2.0" ]
 release = [
     "check-wheel-contents==0.6.3",
     "towncrier==26.9.0",
@@ -112,6 +113,9 @@ version_scheme = "post-release"
 [tool.uv]
 # Karva alpha.13 supports Python 3.10 through 3.15.
 dependency-groups.dev = { requires-python = "<3.16" }
+# Remove this source override when the fix ships on PyPI.
+# https://github.com/15r10nk/format-dedent/issues/6
+sources.format-dedent = { git = "https://github.com/adamtheturtle/format-dedent.git", rev = "3cb0f30cf028725f32b8dcd11151e69f997f108e" }
 
 [tool.ruff]
 line-length = 79
@@ -134,7 +138,7 @@ lint.per-file-ignores."tests/*" = [
 lint.unfixable = [
     "ERA001",
 ]
-lint.external = [ "NOD", "NTR" ]
+lint.external = [ "NOD" ]
 lint.flake8-tidy-imports.banned-api."operator.attrgetter".msg = "operator.attrgetter is banned: use a lambda instead."
 lint.flake8-tidy-imports.banned-api."typing.cast".msg = """\
     typing.cast is banned: use explicit type narrowing or a typed variable instead.\
@@ -336,3 +340,16 @@ max_line_length = 2000
 [tool.no_defaults]
 private_only = true
 per_file_enforcement."tests/**" = "all"
+
+[tool.strict_kwargs]
+select = [ "ALL" ]
+# Local stubs mirror third-party signatures.
+extend_exclude = [ "/typings/" ]
+force_exclude = true
+
+[tool.fixit]
+disable = [ "fixit.rules" ]
+enable = [
+    "fixit.rules:NoNamedTuple",
+    "fixit.rules.extra:ExplicitFrozenDataclass",
+]

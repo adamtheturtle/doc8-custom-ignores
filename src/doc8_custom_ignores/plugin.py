@@ -7,7 +7,7 @@ from collections.abc import Iterator, Mapping, Sequence
 from typing import TYPE_CHECKING, Final
 
 from doc8.checks import CheckValidity, ContentCheck
-from typing_extensions import override
+from typing_extensions import Never, override
 
 if TYPE_CHECKING:
     from doc8.parser import ParsedFile
@@ -16,7 +16,7 @@ _MESSAGES_KEY: Final = "ignore_messages"
 _REGEX_KEY: Final = "ignore_regex"
 
 
-def _string_list(config: Mapping[str, object], key: str) -> Sequence[str]:
+def _string_list(*, config: Mapping[str, object], key: str) -> Sequence[str]:
     """Return a validated list of strings from doc8 configuration."""
     value = config.get(key, ())
     if isinstance(value, (str, bytes)) or not isinstance(value, Sequence):
@@ -38,7 +38,7 @@ class CustomIgnores(ContentCheck):
 
     REPORTS: Final = frozenset({"D000"})
 
-    def __init__(self, config: Mapping[str, object]) -> None:
+    def __init__(self, config: Mapping[str, object], /) -> None:
         """Compile and register configured patterns."""
         super().__init__(cfg=config)
         self._configuration_error: Exception | None = None
@@ -72,13 +72,12 @@ class CustomIgnores(ContentCheck):
         )
 
     @override
-    # doc8's reporting hook uses tuple diagnostics.
-    def report_iter(  # noqa: NTR001
+    def report_iter(
         self,
         parsed_file: ParsedFile,
-    ) -> Iterator[tuple[int, str, str]]:
+    ) -> Iterator[Never]:
         """Yield no reports; this extension configures the built-in check."""
         del parsed_file
         if self._configuration_error is not None:
             raise self._configuration_error
-        yield from ()
+        return iter(())
