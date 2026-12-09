@@ -8,7 +8,7 @@ requires = [
 [project]
 name = "doc8-custom-ignores"
 description = "Configure additional doc8 D000 ignores."
-readme = { file = "README.rst", content-type = "text/x-rst" }
+readme = { file = "README.md", content-type = "text/markdown" }
 keywords = [
     "doc8",
     "docutils",
