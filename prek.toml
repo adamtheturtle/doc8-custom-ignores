@@ -52,7 +52,7 @@ repo = "local"
 hooks = [
   {
     id = "patch-linter", groups = ["lint-pre-commit"],
-    priority = 510,
+    priority = 505,
     name = "Check tests for patching",
     entry = "uv run --locked --python 3.11 --group=dev patch-linter",
     language = "python",
