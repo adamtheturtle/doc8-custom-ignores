@@ -435,7 +435,6 @@ name = "doc8-custom-ignores"
 source = { editable = "." }
 dependencies = [
     { name = "doc8" },
-    { name = "typing-extensions" },
 ]
 
 [package.dev-dependencies]
@@ -494,10 +493,7 @@ release = [
 dev = "<3.16"
 
 [package.metadata]
-requires-dist = [
-    { name = "doc8", specifier = ">=2.0.0" },
-    { name = "typing-extensions", specifier = ">=4.4.0" },
-]
+requires-dist = [{ name = "doc8", specifier = ">=2.0.0" }]
 
 [package.metadata.requires-dev]
 dev = [
