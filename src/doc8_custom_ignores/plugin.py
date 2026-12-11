@@ -4,10 +4,9 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterator, Mapping, Sequence
-from typing import TYPE_CHECKING, Final
+from typing import TYPE_CHECKING, Final, Never, override
 
 from doc8.checks import CheckValidity, ContentCheck
-from typing_extensions import Never, override
 
 if TYPE_CHECKING:
     from doc8.parser import ParsedFile

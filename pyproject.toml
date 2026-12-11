@@ -19,7 +19,7 @@ license = { file = "LICENSE" }
 authors = [
     { name = "Adam Dangoor", email = "adamdangoor@gmail.com" },
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.13"
 classifiers = [
     "Development Status :: 4 - Beta",
     "Environment :: Console",
@@ -27,9 +27,6 @@ classifiers = [
     "Operating System :: Microsoft :: Windows",
     "Operating System :: POSIX",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
@@ -41,7 +38,6 @@ dynamic = [
 ]
 dependencies = [
     "doc8>=2.0.0",
-    "typing-extensions>=4.4.0",
 ]
 urls.Documentation = "https://adamtheturtle.github.io/doc8-custom-ignores/"
 urls.Source = "https://github.com/adamtheturtle/doc8-custom-ignores"
@@ -52,21 +48,20 @@ dev = [
     "actionlint-py==1.7.12.25",
     "check-manifest==0.51",
     "deptry==0.25.1",
-    "doc8-inline-markup==2026.11.18.3; python_version>='3.12'",
-    "doccmd==2026.9.16.1; python_version>='3.11'",
+    "doc8-inline-markup==2026.11.18.3",
+    "doccmd==2026.9.16.1",
     "furo==2025.12.19",
     "interrogate==1.7.0",
     "karva==0.0.1a13",
     "mypy==2.4.1",
-    "mypy-pytest-parametrize==2026.10.5.1; python_version>='3.11'",
-    "mypy-strict-kwargs==2026.10.19; python_version>='3.11'",
-    "myst-parser==4.0.1; python_version<'3.11'",
-    "myst-parser==5.1.0; python_version>='3.11'",
+    "mypy-pytest-parametrize==2026.10.5.1",
+    "mypy-strict-kwargs==2026.10.19",
+    "myst-parser==5.1.0",
     "no-defaults==2026.9.1",
-    "no-tuple-returns==2026.12.7; python_version>='3.11'",
-    "patch-linter==1.0.0; python_version>='3.11'",
+    "no-tuple-returns==2026.12.7",
+    "patch-linter==1.0.0",
     "prek==0.6.1",
-    "pydocstringformatter==1.0.0; python_version>='3.11'",
+    "pydocstringformatter==1.0.0",
     "pylint[spelling]==4.1.5",
     "pylint-per-file-ignores==3.2.1",
     "pyproject-fmt==2.30.2",
@@ -82,9 +77,9 @@ dev = [
     "sphinx-copybutton==0.5.2",
     "sphinx-lint==1.0.2",
     "sphinx-pyproject==0.3.0",
-    "sphinx-substitution-extensions==2026.10.9; python_version>='3.11'",
+    "sphinx-substitution-extensions==2026.10.9",
     "sphinxcontrib-spelling==8.0.2",
-    "strict-kwargs==2026.12.7.post4; python_version>='3.11'",
+    "strict-kwargs==2026.12.7.post4",
     "towncrier==26.9.0",
     "ty==1.3.0",
     "vale==3.29.0.0",
