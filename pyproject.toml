@@ -79,7 +79,7 @@ dev = [
     "sphinx-pyproject==0.3.0",
     "sphinx-substitution-extensions==2026.10.9",
     "sphinxcontrib-spelling==8.0.2",
-    "strict-kwargs==2026.12.7.post4",
+    "strict-kwargs==2026.12.12",
     "towncrier==26.9.0",
     "ty==1.4.0",
     "vale==3.29.0.0",
