@@ -54,7 +54,7 @@ hooks = [
     id = "patch-linter", groups = ["lint-pre-commit"],
     priority = 505,
     name = "Check tests for patching",
-    entry = "uv run --locked --python 3.13 --group=dev patch-linter",
+    entry = "uv run --locked --group=dev patch-linter",
     language = "python",
     additional_dependencies = ["uv==0.14.0"],
     types = ["python"],
@@ -216,6 +216,7 @@ hooks = [
     id = "format-dedent", groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"],
     priority = 159,
     name = "Format multiline strings with dedent",
+    # Install only the formatter so this hook can run without building the project.
     entry = "uv run --locked --isolated --python 3.14 --only-group format-dedent format-dedent --add-dedent --write --keyword-argument --line-length 79",
     language = "python",
     additional_dependencies = ["uv==0.14.0"],
@@ -364,6 +365,7 @@ hooks = [
     id = "fixit", groups = ["lint-pre-commit"],
     priority = 510,
     name = "Check Python code with Fixit",
+    # Fixit requires Click <8.2. Its own lockfile keeps that cap out of dev.
     entry = "uv run --project .github/fixit --locked --isolated fixit lint src docs tests",
     language = "python",
     pass_filenames = false,
